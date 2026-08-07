@@ -84,19 +84,11 @@ export default function Home() {
       </header>
 
       <section className="hero" id="top">
-        <div className="hero-copy">
-          <p className="eyebrow">1821—1881 · ARCHIVE No. 11</p>
-          <h1>人是一个<br/>奥秘。</h1>
-          <p className="lead">走进陀思妥耶夫斯基的精神世界：穿过手稿、城市、审判与梦，重新阅读一个至今仍在追问我们的作家。</p>
+        <img className="hero-image" src="/og.png" alt="陀思妥耶夫斯基文学纪念馆——人是一个奥秘" />
+        <div className="hero-intro">
+          <p><span>1821—1881 · ARCHIVE No. 11</span>穿过手稿、城市、审判与梦，重新阅读一个至今仍在追问我们的作家。</p>
           <div className="hero-actions"><a className="primary-btn" href="#museum">进入电子博物馆 <b>→</b></a><button className="text-btn" onClick={() => setDialogOpen(true)}>向他提出一个问题</button></div>
         </div>
-        <div className="portrait" role="img" aria-label="陀思妥耶夫斯基抽象档案肖像">
-          <div className="year y1">18</div><div className="year y2">81</div>
-          <div className="face"><i className="hair"/><i className="brow left"/><i className="brow right"/><i className="nose"/><i className="beard"/><i className="coat"/></div>
-          <p>ФЁДОР<br/>МИХАЙЛОВИЧ<br/>ДОСТОЕВСКИЙ</p>
-          <small>馆藏肖像 · 几何重构</small>
-        </div>
-        <div className="scroll-mark">向下探索 <span>↓</span></div>
       </section>
 
       <section className="museum section" id="museum">
