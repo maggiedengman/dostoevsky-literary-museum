@@ -78,7 +78,7 @@ export default function Home() {
   return (
     <main>
       <header className="topbar">
-        <a className="brand" href="#top" aria-label="回到首页"><span>Д</span><div>陀思妥耶夫斯基<br/><small>数字文学博物馆</small></div></a>
+        <a className="brand" href="#top" aria-label="回到首页"><span>Д</span><div>陀思妥耶夫斯基<br/><small>文学纪念馆</small></div></a>
         <nav aria-label="主导航"><a href="#museum">电子博物馆</a><a href="#news">研究与活动</a><a href="#dialogue">读者对话</a></nav>
         <button className="outline-btn" onClick={() => setDialogOpen(true)}>开始对话 ↗</button>
       </header>
@@ -146,7 +146,7 @@ export default function Home() {
       </section>
 
       <section className="sources section"><p className="eyebrow">EDITORIAL NOTE / SOURCES</p><h2>资料依据与编辑原则</h2><p>生平日期同时注意俄历与公历差异；作品年份以首次连载或出版为主；人物经历与小说主题分开陈述。当前主要依据圣彼得堡文学纪念博物馆、俄罗斯各地官方博物馆、国际陀思妥耶夫斯基学会及其期刊资料。中文书名采用通行译名，存在异译时保留俄文题名供核对。</p><div><a href="https://www.md.spb.ru/" target="_blank">圣彼得堡文学纪念博物馆 ↗</a><a href="https://dostoevsky.org/society/" target="_blank">国际陀思妥耶夫斯基学会 ↗</a><a href="https://dostoevsky-studies.dlls.univr.it/" target="_blank">Dostoevsky Studies ↗</a><a href="https://novgorodmuseum.ru/muzei/dom-muzej-f.m.-dostoevskogo" target="_blank">诺夫哥罗德博物馆保护区 ↗</a></div><small>最后核验：2026年8月7日 · 本站为非官方文化项目；欢迎读者提交勘误。</small></section>
-      <footer><div className="brand inverse"><span>Д</span><div>陀思妥耶夫斯基<br/><small>数字文学博物馆</small></div></div><p>一项面向中文读者的开放文学计划<br/>史实、解读与文学模拟分层呈现</p><p>© 2026 · 非官方文化项目</p></footer>
+      <footer><div className="brand inverse"><span>Д</span><div>陀思妥耶夫斯基<br/><small>文学纪念馆</small></div></div><p>一项面向中文读者的开放文学计划<br/>史实、解读与文学模拟分层呈现</p><p>© 2026 · 非官方文化项目</p></footer>
 
       {dialogOpen && <div className="modal" role="dialog" aria-modal="true" aria-label="与陀思妥耶夫斯基对话"><div className="modal-card"><button className="close" onClick={() => setDialogOpen(false)} aria-label="关闭">×</button><p className="eyebrow">PRIVATE CORRESPONDENCE</p><h2>写给费奥多尔的一封信</h2><p className="modal-intro">这不是历史人物的真实回答，而是一场基于其作品思想的文学实验。</p>{answer && <div className="answer"><span>回信 · № 001</span><p>{answer}</p><small>思想线索：《卡拉马佐夫兄弟》《地下室手记》《作家日记》</small></div>}<textarea value={question} onChange={(e) => {setQuestion(e.target.value);setAnswer("")}} placeholder="此刻，你最想问他什么？" maxLength={300}/><div className="send-row"><small>{question.length} / 300 · {sent ? "已匿名存入读者来信" : "可匿名留言"}</small><button className="primary-btn" onClick={ask}>寄出这封信 →</button></div></div></div>}
     </main>
