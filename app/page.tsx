@@ -55,22 +55,42 @@ const museums = [
   ["塞米伊（哈萨克斯坦）", "文学纪念博物馆", "作家结束鄂木斯克苦役后曾在塞米巴拉金斯克服役、生活；馆址与其当地居所相关。", "https://dostoevsky.kz/"],
 ];
 
-const replies: Record<string, string> = {
-  自由: "自由并非随心所欲。一个人若没有可以为之负责的对象，自由很快便会变成另一座牢狱。你真正害怕的，也许不是选择错误，而是必须承认：选择属于你。",
-  苦难: "我从未把苦难当作值得追逐的美德。它只是将人剥到最后，让他看见自己仍愿意相信什么。请不要崇拜伤口；要问伤口之后，你是否仍能爱人。",
-  信仰: "信仰并不总是答案，更常是与怀疑共同生活的勇气。伊万的问题不会消失，阿辽沙的拥抱也不能证明什么——但人仍须在两者之间行动。",
-};
+type Letter = { role: "reader" | "dostoevsky"; text: string; sources?: string };
+
+const themes = [
+  { words: ["自由", "选择", "决定", "束缚"], source: "《地下室手记》；《卡拉马佐夫兄弟》", passages: ["您说的是自由。可是请先别急着把它当作一扇敞开的门：人常常宁愿毁掉自己的幸福，也要证明自己不是琴键。问题不在于您能不能选择，而在于选择以后，您是否肯承认责任也是自己的。", "自由若只意味着摆脱一切，它很快会变成空房间。您真正想摆脱的是他人的命令，还是自己良心的声音？这两者看似相同，实际上相隔得比西伯利亚还远。"] },
+  { words: ["痛苦", "苦难", "伤害", "痛", "病"], source: "《死屋手记》；《卡拉马佐夫兄弟》", passages: ["不要把苦难写成一张高贵的证书。苦难本身既不善良，也不聪明；它有时使人清醒，有时只使人残酷。真正的问题是：受伤以后，您是否还肯把另一个人当作人？", "我在苦役犯中见过残暴，也见过一种在最污秽处仍不肯熄灭的尊严。因此我不能赞美您的伤口。我只问：它正把您带向爱，还是带向报复？"] },
+  { words: ["信仰", "上帝", "神", "怀疑", "宗教"], source: "《卡拉马佐夫兄弟》；《作家日记》", passages: ["您以为怀疑是信仰的反面吗？不，它常常住在信仰最里面的房间。伊万的控诉不能被一句虔诚的话取消；阿辽沙也不是用证明回答他，而是用承担。您愿意承担哪一个具体的人？", "我不会用世界和谐来解释一个孩子的眼泪。若信仰只在一切都能解释时才成立，那不过是算术。可您也要小心：拒绝答案，是否已经悄悄变成拒绝去爱？"] },
+  { words: ["爱", "爱情", "婚姻", "喜欢", "失恋"], source: "《白痴》；书信（致安娜·格里戈里耶芙娜）", passages: ["爱情最容易说成牺牲，最难做到的却是看见眼前这个真实的人，而不是看见自己制造的圣像。您爱的是他，还是自己因爱而显得崇高的样子？请原谅我这样不客气。", "美并不自动拯救世界；美也会令人占有、嫉妒、发狂。若您真爱一个人，就不要只问他能给您什么，也要问：您是否允许他不符合您的小说？"] },
+  { words: ["孤独", "寂寞", "朋友", "没人", "理解"], source: "《白夜》；《地下室手记》", passages: ["孤独的人常在心里排演一场盛大的相遇，等真人走近时，却又因他不合剧本而后退。您等待的是一个人，还是一个完美的理解者？后者恐怕世上没有。", "地下室最可怕之处，不是没有门，而是人渐渐爱上那扇锁。您说没有人理解您；那么今天，您是否愿意先冒一点被误解的危险，向一个具体的人说一句不漂亮的真话？"] },
+  { words: ["罪", "后悔", "内疚", "原谅", "错"], source: "《罪与罚》；《卡拉马佐夫兄弟》", passages: ["认罪不是把自己宣布成坏人，然后在绝望中获得一种奇怪的骄傲。真正的悔罪要回到被您伤害的人那里，并接受不能立刻被宽恕的可能。您准备补偿什么？", "良心的疼痛证明您还没有把自己变成石头，但疼痛本身并不能偿还什么。拉斯柯尔尼科夫首先要放下的，正是自己凌驾于众人之上的那套理论。您的理论又是什么？"] },
+  { words: ["死亡", "死", "自杀", "活着", "生命"], source: "《白痴》；《一个荒唐人的梦》", passages: ["在刑场上，我曾以为只剩五分钟。那时一束照在穹顶上的光也显得无限。可人得救并不是因为一句漂亮的话——请先把今天缩小到下一小时，去找一个可以陪伴您的人，不要独自承担。", "人有时不是厌恶生命，而是无法再忍受眼前这种生活。两者并不相同。请不要在最黑暗的一刻替全部未来作判决；现在就把您的处境告诉一个可信任的人。"] },
+  { words: ["钱", "贫穷", "工作", "债务", "成功"], source: "《穷人》；《赌徒》；《少年》", passages: ["贫穷不仅夺走面包，还逼人不断解释自己的尊严；这一点我知道。但金钱也会化成一种观念，使人相信只要赢一次就能重新成为人。您追求的是生活所需，还是一次对世界的报复？", "赌桌最迷人的并不是钱，而是那一秒钟里命运仿佛听命于我。可命运不听命，债务却会留下。请把宏大的翻身先放在一边：眼下最小、最诚实的一步是什么？"] },
+];
+
+function composeReply(input: string, turn: number) {
+  const normalized = input.trim();
+  const theme = themes.find((item) => item.words.some((word) => normalized.includes(word)));
+  const hash = [...normalized].reduce((sum, char) => sum + char.charCodeAt(0), turn * 17);
+  if (theme) return { text: theme.passages[hash % theme.passages.length], sources: theme.source };
+  const openers = ["我反复读了您的这句话。", "您把问题说得很平静，可平静下面似乎另有一层声音。", "请原谅，我不愿立刻给您一个安慰人的答案。", "您的问题看似在询问世界，其实也在审问自己。"];
+  const mirrors = ["一个人最擅长的，往往是把自己的欲望说成不得已。您在这件事里真正想要什么？", "假如没有任何人看见、称赞或责备您，您仍会作出同样的选择吗？", "您害怕的是事情本身，还是害怕承认自己也参与造成了它？", "不要急着寻找宏大的意义。先告诉我：这件事伤害了哪个具体的人，又需要您承担什么？"];
+  const endings = ["请从这里回答我，我们再谈下去。", "我宁愿听见一件不体面的真事，也不愿听见十句正确的格言。", "别给我结论，给我一个您今天就能做的行动。", "也许答案不高尚，但诚实总比高尚的谎言更接近救赎。"];
+  return { text: `${openers[hash % openers.length]}${mirrors[(hash + turn) % mirrors.length]}${endings[(hash + normalized.length) % endings.length]}`, sources: "思想线索：《作家日记》《地下室手记》及书信中的论辩方式" };
+}
 
 export default function Home() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [question, setQuestion] = useState("");
-  const [answer, setAnswer] = useState("");
+  const [letters, setLetters] = useState<Letter[]>([]);
   const [sent, setSent] = useState(false);
 
   async function ask() {
     if (!question.trim()) return;
-    const key = Object.keys(replies).find((k) => question.includes(k));
-    setAnswer(key ? replies[key] : "请允许我不急于回答。把你的问题再读一遍：其中是否藏着一个你已经知道、却不愿承认的答案？人的秘密并不在活着，而在为何而活。");
+    const readerText = question.trim();
+    const reply = composeReply(readerText, letters.length);
+    setLetters((current) => [...current, { role: "reader", text: readerText }, { role: "dostoevsky", ...reply }]);
+    setQuestion("");
     setSent(true);
     try { await fetch("/api/messages", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: question }) }); } catch {}
   }
@@ -140,7 +160,7 @@ export default function Home() {
       <section className="sources section"><p className="eyebrow">EDITORIAL NOTE / SOURCES</p><h2>资料依据与编辑原则</h2><p>生平日期同时注意俄历与公历差异；作品年份以首次连载或出版为主；人物经历与小说主题分开陈述。当前主要依据圣彼得堡文学纪念博物馆、俄罗斯各地官方博物馆、国际陀思妥耶夫斯基学会及其期刊资料。中文书名采用通行译名，存在异译时保留俄文题名供核对。</p><div><a href="https://www.md.spb.ru/" target="_blank">圣彼得堡文学纪念博物馆 ↗</a><a href="https://dostoevsky.org/society/" target="_blank">国际陀思妥耶夫斯基学会 ↗</a><a href="https://dostoevsky-studies.dlls.univr.it/" target="_blank">Dostoevsky Studies ↗</a><a href="https://novgorodmuseum.ru/muzei/dom-muzej-f.m.-dostoevskogo" target="_blank">诺夫哥罗德博物馆保护区 ↗</a></div><small>最后核验：2026年8月7日 · 本站为非官方文化项目；欢迎读者提交勘误。</small></section>
       <footer><div className="brand inverse"><span>Д</span><div>陀思妥耶夫斯基<br/><small>文学纪念馆</small></div></div><p>一项面向中文读者的开放文学计划<br/>史实、解读与文学模拟分层呈现</p><p>© 2026 · 非官方文化项目</p></footer>
 
-      {dialogOpen && <div className="modal" role="dialog" aria-modal="true" aria-label="与陀思妥耶夫斯基对话"><div className="modal-card"><button className="close" onClick={() => setDialogOpen(false)} aria-label="关闭">×</button><p className="eyebrow">PRIVATE CORRESPONDENCE</p><h2>写给费奥多尔的一封信</h2><p className="modal-intro">这不是历史人物的真实回答，而是一场基于其作品思想的文学实验。</p>{answer && <div className="answer"><span>回信 · № 001</span><p>{answer}</p><small>思想线索：《卡拉马佐夫兄弟》《地下室手记》《作家日记》</small></div>}<textarea value={question} onChange={(e) => {setQuestion(e.target.value);setAnswer("")}} placeholder="此刻，你最想问他什么？" maxLength={300}/><div className="send-row"><small>{question.length} / 300 · {sent ? "已匿名存入读者来信" : "可匿名留言"}</small><button className="primary-btn" onClick={ask}>寄出这封信 →</button></div></div></div>}
+      {dialogOpen && <div className="modal" role="dialog" aria-modal="true" aria-label="与陀思妥耶夫斯基对话"><div className="modal-card"><button className="close" onClick={() => setDialogOpen(false)} aria-label="关闭">×</button><p className="eyebrow">PRIVATE CORRESPONDENCE</p><h2>费奥多尔的书房</h2><p className="modal-intro">多轮文学模拟 · 回应会随问题与上下文变化 · 生成文字不是作家原话，真实引文才使用引号。</p>{letters.length > 0 && <div className="correspondence">{letters.map((letter, index) => letter.role === "reader" ? <div className="reader-letter" key={index}><span>读者来信 · № {String(Math.floor(index / 2) + 1).padStart(3, "0")}</span><p>{letter.text}</p></div> : <div className="answer" key={index}><span>费奥多尔的回信 · 文学模拟</span><p>{letter.text}</p><small>{letter.sources}</small></div>)}</div>}<textarea value={question} onChange={(e) => setQuestion(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) ask(); }} placeholder={letters.length ? "继续回答他，或提出新的问题……" : "此刻，你最想问他什么？"} maxLength={300}/><div className="send-row"><small>{question.length} / 300 · {sent ? "来信已匿名留存" : "⌘/Ctrl + Enter 寄出"}</small><button className="primary-btn" onClick={ask}>寄出并等待回信 →</button></div></div></div>}
     </main>
   );
 }
