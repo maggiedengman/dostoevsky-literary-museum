@@ -9,6 +9,20 @@ const works = [
   { year: "1880", title: "卡拉马佐夫兄弟", ru: "БРАТЬЯ КАРАМАЗОВЫ", note: "父与子、怀疑与信仰的终极审判", color: "blue" },
 ];
 
+const workGuides = [
+  { title: "罪与罚", year: "1866", question: "一个人能否凭借观念越过道德边界？", intro: "贫困大学生拉斯柯尔尼科夫以一套“非凡人物”理论为自己辩护，杀死放债老妇，却发现罪行无法被纯粹理性封闭。小说真正追踪的不是侦破，而是一个意识如何在骄傲、恐惧、怜悯与自我惩罚之间瓦解。", focus: "阅读线索：彼得堡空间／“非凡人物”理论／索尼娅与复活意象" },
+  { title: "白痴", year: "1868—1869", question: "绝对善良的人，为什么也会带来灾难？", intro: "梅什金公爵从瑞士疗养归来，进入一个由金钱、欲望、羞耻与表演构成的社交世界。他并非简单的圣人：他的同情能够照见他人，也可能无法承担他人的自由。娜斯塔霞与罗戈任让“拯救”变成一场无法收束的悲剧。", focus: "阅读线索：梅什金的疾病／娜斯塔霞的自我惩罚／善与占有" },
+  { title: "群魔", year: "1871—1872", question: "当观念把人变成工具，责任由谁承担？", intro: "一座外省城被秘密组织、流言与政治激情逐渐侵蚀。斯塔夫罗金的精神空洞、彼得·韦尔霍文斯基的操纵术和基里洛夫的极端自由观彼此牵引，使小说既像政治讽刺，也像一份关于观念附体的病例。", focus: "阅读线索：涅恰耶夫案／秘密结社／信仰、虚无与暴力" },
+  { title: "卡拉马佐夫兄弟", year: "1879—1880", question: "没有亲手犯罪的人，是否仍要承担共同责任？", intro: "父亲遇害使一个家庭内部的欲望、怨恨与信仰同时接受审判。德米特里的激情、伊万的理性反抗、阿辽沙的实践之爱与斯梅尔佳科夫的行动并置，使“谁是凶手”不断扩展为“我们如何共同造成了罪”。", focus: "阅读线索：宗教大法官／伊万与魔鬼／佐西马长老／审判叙事" },
+];
+
+const chineseEditions = [
+  { work: "罪与罚", image: "/covers/crime-yuelin.jpg", edition: "译文名著文库", translator: "岳麟 译", publisher: "上海译文出版社", year: "2006", isbn: "9787532740079", format: "平装 · 471页", source: "https://item.xhsd.com/items/1010000100658034" },
+  { work: "罪与罚", image: "/covers/crime-zeng.jpg", edition: "世界文学名著名译典藏", translator: "曾思艺 译", publisher: "长江文艺出版社", year: "2018", isbn: "9787570203147", format: "精装 · 509页", source: "https://item.xhsd.com/items/110000100129289" },
+  { work: "卡拉马佐夫兄弟", image: "/covers/karamazov-rong.jpg", edition: "译文名著精选（上下册）", translator: "荣如德 译", publisher: "上海译文出版社", year: "2011", isbn: "9787532753505", format: "平装 · 929页", source: "https://item.xhsd.com/items/110000103539503" },
+  { work: "卡拉马佐夫兄弟", image: "/covers/karamazov-zang.jpg", edition: "《陀思妥耶夫斯基全集》收录本", translator: "臧仲伦 译", publisher: "河北教育出版社", year: "2010", isbn: "全集版本", format: "上下册 · 附题解、注释与年表", source: "https://sfl.pku.edu.cn/xyxw/51502.htm" },
+];
+
 const timeline = [
   ["1821", "莫斯科", "11月11日（俄历10月30日）生于马林斯基济贫医院附属住宅；父亲米哈伊尔是院医。"],
   ["1837", "圣彼得堡", "母亲玛丽亚去世后，与兄长米哈伊尔赴圣彼得堡；次年进入军事工程学校。"],
@@ -117,6 +131,8 @@ export default function Home() {
       <section className="works section" id="works">
         <div className="section-head light"><div><p className="eyebrow">MASTERPIECES / 02</p><h2>作品展厅</h2></div><p>不是一张“必读清单”，而是进入不同精神困境的四扇门。</p></div>
         <div className="book-row">{works.map((w, i) => <article className="book-item" key={w.title}><div className={`book ${w.color}`}><span>{w.year}</span><b>{w.title}</b><small>{w.ru}</small><em>Ф. М. ДОСТОЕВСКИЙ</em></div><p>0{i+1} / {w.year}</p><h3>{w.title}</h3><small>{w.note}</small></article>)}</div>
+        <div className="work-guides"><div className="archive-title"><p className="eyebrow">CURATOR'S READING NOTES</p><h3>四部代表作：详细导读</h3><p>简介避免提前揭示关键结局，并给出适合继续研究的文本线索。</p></div>{workGuides.map((guide, index) => <article key={guide.title}><b>0{index + 1}</b><div><span>{guide.year}</span><h3>{guide.title}</h3><h4>{guide.question}</h4><p>{guide.intro}</p><small>{guide.focus}</small></div></article>)}</div>
+        <div className="edition-archive"><div className="archive-title"><p className="eyebrow">CHINESE EDITIONS ARCHIVE</p><h3>中文版本展柜</h3><p>先以两部作品、四种版本建立样本；版本字段依据出版社、新华书店及高校书目核对。不同译本的语言节奏、注释体系与装帧均可能影响阅读。</p></div><div className="edition-grid">{chineseEditions.map((edition) => <a href={edition.source} target="_blank" className="edition-card" key={`${edition.work}-${edition.translator}`}><div className="cover-frame"><img src={edition.image} alt={`${edition.work}，${edition.translator}，${edition.publisher}中文版本封面`}/></div><div className="edition-info"><span>{edition.year} · CHINESE EDITION</span><h3>{edition.work}</h3><h4>{edition.edition}</h4><dl><div><dt>译者</dt><dd>{edition.translator}</dd></div><div><dt>出版</dt><dd>{edition.publisher}</dd></div><div><dt>ISBN</dt><dd>{edition.isbn}</dd></div><div><dt>形态</dt><dd>{edition.format}</dd></div></dl><b>查看书目来源 ↗</b></div></a>)}</div><p className="cover-credit">封面图仅用于版本识别与研究展示，版权归相应出版社及设计者所有；馆内不提供全文下载或购买服务。</p></div>
         <div className="catalogue">
           <div className="catalogue-title"><p className="eyebrow">CHRONOLOGICAL CATALOGUE</p><h3>主要文学作品编年</h3><p>年份以首次连载或出版为准；不同文献对体裁译名略有差异。</p></div>
           {catalogue.map(([year, title, ru, genre, theme]) => <article key={`${year}-${title}`}><b>{year}</b><div><h4>{title}</h4><small>{ru}</small></div><span>{genre}</span><p>{theme}</p></article>)}
