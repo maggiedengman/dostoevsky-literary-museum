@@ -107,14 +107,13 @@ export default function Home() {
       <header className="topbar">
         <a className="brand" href="#top" aria-label="回到首页"><span>Д</span><div>陀思妥耶夫斯基<br/><small>文学纪念馆</small></div></a>
         <nav aria-label="主导航"><a href="#museum">电子博物馆</a><a href="#literary-map">文学地图</a><a href="#news">研究与活动</a><a href="#dialogue">读者书房</a></nav>
-        <button className="outline-btn" onClick={() => setDialogOpen(true)}>开始对话 ↗</button>
       </header>
 
       <section className="hero" id="top">
-        <img className="hero-image" src="/og.png" alt="陀思妥耶夫斯基文学纪念馆——人是一个奥秘" />
+        <div className="hero-visual"><img className="hero-image" src="/og.png" alt="陀思妥耶夫斯基文学纪念馆——人是一个奥秘" /><nav className="hero-directory" aria-label="纪念馆目录"><a href="#museum"><span>01</span><b>电子博物馆</b><small>生平与馆藏</small></a><a href="#works"><span>02</span><b>作品展厅</b><small>导读与中文版本</small></a><a href="#literary-map"><span>03</span><b>文学地图</b><small>创作与迁徙</small></a><a href="#news"><span>04</span><b>研究与活动</b><small>当代学术动态</small></a><a href="#dialogue"><span>05</span><b>读者书房</b><small>匿名来信墙</small></a></nav></div>
         <div className="hero-intro">
           <p><span>1821—1881 · ARCHIVE No. 11</span>穿过手稿、城市、审判与梦，重新阅读一个至今仍在追问我们的作家。</p>
-          <div className="hero-actions"><a className="primary-btn" href="#museum">进入电子博物馆 <b>→</b></a><button className="text-btn" onClick={() => setDialogOpen(true)}>向他提出一个问题</button></div>
+          <div className="hero-actions"><a className="primary-btn" href="#museum">进入纪念馆 <b>→</b></a></div>
         </div>
       </section>
 
@@ -181,7 +180,7 @@ export default function Home() {
       <section className="sources section"><p className="eyebrow">EDITORIAL NOTE / SOURCES</p><h2>资料依据与编辑原则</h2><p>生平日期同时注意俄历与公历差异；作品年份以首次连载或出版为主；人物经历与小说主题分开陈述。当前主要依据圣彼得堡文学纪念博物馆、俄罗斯各地官方博物馆、国际陀思妥耶夫斯基学会及其期刊资料。中文书名采用通行译名，存在异译时保留俄文题名供核对。</p><div><a href="https://www.md.spb.ru/" target="_blank">圣彼得堡文学纪念博物馆 ↗</a><a href="https://dostoevsky.org/society/" target="_blank">国际陀思妥耶夫斯基学会 ↗</a><a href="https://dostoevsky-studies.dlls.univr.it/" target="_blank">Dostoevsky Studies ↗</a><a href="https://novgorodmuseum.ru/muzei/dom-muzej-f.m.-dostoevskogo" target="_blank">诺夫哥罗德博物馆保护区 ↗</a></div><small>最后核验：2026年8月7日 · 本站为非官方文化项目；欢迎读者提交勘误。</small></section>
       <footer><div className="brand inverse"><span>Д</span><div>陀思妥耶夫斯基<br/><small>文学纪念馆</small></div></div><p>一项面向中文读者的开放文学计划<br/>史实、解读与文学模拟分层呈现</p><p>© 2026 · 非官方文化项目</p></footer>
 
-      {dialogOpen && <div className="modal" role="dialog" aria-modal="true" aria-label="写一封匿名来信"><div className="modal-card letter-form"><button className="close" onClick={() => setDialogOpen(false)} aria-label="关闭">×</button><p className="eyebrow">THE READER'S LETTER</p><h2>留一封信在书房</h2><p className="modal-intro">无需署名。来信寄出后会公开出现在读者留言墙，请不要填写电话、地址或其他私人信息。</p><textarea value={question} onChange={(e) => setQuestion(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) ask(); }} placeholder="写下你想对他、对书中人物，或对其他读者说的话……" maxLength={300}/><div className="send-row"><small>{question.length} / 300 · {sent ? "上一封来信已收录" : "⌘/Ctrl + Enter 寄出"}</small><button className="primary-btn" onClick={ask}>匿名寄出 →</button></div></div></div>}
+      {dialogOpen && <div className="modal" role="dialog" aria-modal="true" aria-label="写一封匿名来信"><div className="modal-card letter-form"><button className="close" onClick={() => setDialogOpen(false)} aria-label="关闭">×</button><p className="eyebrow">THE READER'S LETTER</p><h2>留一封信在书房</h2><p className="modal-intro">无需署名，也没有字数限制。来信寄出后会公开出现在读者留言墙，请不要填写电话、地址或其他私人信息。</p><textarea value={question} onChange={(e) => setQuestion(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) ask(); }} placeholder="写下你想对他、对书中人物，或对其他读者说的话……"/><div className="send-row"><small>{sent ? "上一封来信已收录" : "⌘/Ctrl + Enter 寄出"}</small><button className="primary-btn" onClick={ask}>匿名寄出 →</button></div></div></div>}
     </main>
   );
 }

@@ -21,7 +21,7 @@ export async function GET() {
 
 export async function POST(request: Request) {
   const body = await request.json() as { content?: string };
-  const content = body.content?.trim().slice(0, 300);
+  const content = body.content?.trim();
   if (!content) return Response.json({ error: "留言不能为空" }, { status: 400 });
   await ensureTable();
   const createdAt = Date.now();
