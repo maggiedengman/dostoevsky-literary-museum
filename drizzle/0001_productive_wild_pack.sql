@@ -1,0 +1,1 @@
+CREATE INDEX `idx_reader_messages_created_at` ON `reader_messages` (`created_at`);

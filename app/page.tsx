@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const works = [
   { year: "1866", title: "罪与罚", ru: "ПРЕСТУПЛЕНИЕ И НАКАЗАНИЕ", note: "一场关于罪、自由与救赎的城市梦魇", color: "rust" },
@@ -55,51 +55,44 @@ const museums = [
   ["塞米伊（哈萨克斯坦）", "文学纪念博物馆", "作家结束鄂木斯克苦役后曾在塞米巴拉金斯克服役、生活；馆址与其当地居所相关。", "https://dostoevsky.kz/"],
 ];
 
-type Letter = { role: "reader" | "dostoevsky"; text: string; sources?: string };
-
-const themes = [
-  { words: ["自由", "选择", "决定", "束缚"], source: "《地下室手记》；《卡拉马佐夫兄弟》", passages: ["您说的是自由。可是请先别急着把它当作一扇敞开的门：人常常宁愿毁掉自己的幸福，也要证明自己不是琴键。问题不在于您能不能选择，而在于选择以后，您是否肯承认责任也是自己的。", "自由若只意味着摆脱一切，它很快会变成空房间。您真正想摆脱的是他人的命令，还是自己良心的声音？这两者看似相同，实际上相隔得比西伯利亚还远。"] },
-  { words: ["痛苦", "苦难", "伤害", "痛", "病"], source: "《死屋手记》；《卡拉马佐夫兄弟》", passages: ["不要把苦难写成一张高贵的证书。苦难本身既不善良，也不聪明；它有时使人清醒，有时只使人残酷。真正的问题是：受伤以后，您是否还肯把另一个人当作人？", "我在苦役犯中见过残暴，也见过一种在最污秽处仍不肯熄灭的尊严。因此我不能赞美您的伤口。我只问：它正把您带向爱，还是带向报复？"] },
-  { words: ["信仰", "上帝", "神", "怀疑", "宗教"], source: "《卡拉马佐夫兄弟》；《作家日记》", passages: ["您以为怀疑是信仰的反面吗？不，它常常住在信仰最里面的房间。伊万的控诉不能被一句虔诚的话取消；阿辽沙也不是用证明回答他，而是用承担。您愿意承担哪一个具体的人？", "我不会用世界和谐来解释一个孩子的眼泪。若信仰只在一切都能解释时才成立，那不过是算术。可您也要小心：拒绝答案，是否已经悄悄变成拒绝去爱？"] },
-  { words: ["爱", "爱情", "婚姻", "喜欢", "失恋"], source: "《白痴》；书信（致安娜·格里戈里耶芙娜）", passages: ["爱情最容易说成牺牲，最难做到的却是看见眼前这个真实的人，而不是看见自己制造的圣像。您爱的是他，还是自己因爱而显得崇高的样子？请原谅我这样不客气。", "美并不自动拯救世界；美也会令人占有、嫉妒、发狂。若您真爱一个人，就不要只问他能给您什么，也要问：您是否允许他不符合您的小说？"] },
-  { words: ["孤独", "寂寞", "朋友", "没人", "理解"], source: "《白夜》；《地下室手记》", passages: ["孤独的人常在心里排演一场盛大的相遇，等真人走近时，却又因他不合剧本而后退。您等待的是一个人，还是一个完美的理解者？后者恐怕世上没有。", "地下室最可怕之处，不是没有门，而是人渐渐爱上那扇锁。您说没有人理解您；那么今天，您是否愿意先冒一点被误解的危险，向一个具体的人说一句不漂亮的真话？"] },
-  { words: ["罪", "后悔", "内疚", "原谅", "错"], source: "《罪与罚》；《卡拉马佐夫兄弟》", passages: ["认罪不是把自己宣布成坏人，然后在绝望中获得一种奇怪的骄傲。真正的悔罪要回到被您伤害的人那里，并接受不能立刻被宽恕的可能。您准备补偿什么？", "良心的疼痛证明您还没有把自己变成石头，但疼痛本身并不能偿还什么。拉斯柯尔尼科夫首先要放下的，正是自己凌驾于众人之上的那套理论。您的理论又是什么？"] },
-  { words: ["死亡", "死", "自杀", "活着", "生命"], source: "《白痴》；《一个荒唐人的梦》", passages: ["在刑场上，我曾以为只剩五分钟。那时一束照在穹顶上的光也显得无限。可人得救并不是因为一句漂亮的话——请先把今天缩小到下一小时，去找一个可以陪伴您的人，不要独自承担。", "人有时不是厌恶生命，而是无法再忍受眼前这种生活。两者并不相同。请不要在最黑暗的一刻替全部未来作判决；现在就把您的处境告诉一个可信任的人。"] },
-  { words: ["钱", "贫穷", "工作", "债务", "成功"], source: "《穷人》；《赌徒》；《少年》", passages: ["贫穷不仅夺走面包，还逼人不断解释自己的尊严；这一点我知道。但金钱也会化成一种观念，使人相信只要赢一次就能重新成为人。您追求的是生活所需，还是一次对世界的报复？", "赌桌最迷人的并不是钱，而是那一秒钟里命运仿佛听命于我。可命运不听命，债务却会留下。请把宏大的翻身先放在一边：眼下最小、最诚实的一步是什么？"] },
+const literaryPlaces = [
+  { name: "圣彼得堡", position: [69, 22], years: "1837—1849 / 1859—1881", kind: "核心写作地", works: "《穷人》《双重人格》《地下室手记》《罪与罚》", note: "早期成名、流放后重返文坛与最后岁月都在这里。城市的街道、运河与出租屋也进入了小说。" },
+  { name: "斯塔拉亚鲁萨", position: [64, 30], years: "1872—1880", kind: "晚年创作中心", works: "《卡拉马佐夫兄弟》", note: "一家人的长期居所；当地空间与人物经验进入小说中虚构的斯科托普里戈尼耶夫斯克。" },
+  { name: "莫斯科", position: [72, 36], years: "1821—1837", kind: "生命起点", works: "童年阅读与家庭记忆", note: "出生与成长之地，不把它误标为成熟期主要写作地；童年医院住宅及周边贫困经验影响深远。" },
+  { name: "鄂木斯克", position: [88, 41], years: "1850—1854", kind: "经验来源", works: "《死屋手记》", note: "四年苦役发生于此；这段经历日后被转化为作品，并非在狱中完成《死屋手记》。" },
+  { name: "塞米伊", position: [92, 53], years: "1854—1859", kind: "西伯利亚写作地", works: "《舅舅的梦》《斯捷潘奇科沃村及其居民》", note: "当时称塞米巴拉金斯克。服役、婚姻与重新获准发表，构成他重返文学生活的阶段。" },
+  { name: "德累斯顿", position: [50, 44], years: "1869—1871", kind: "欧洲写作地", works: "《群魔》（部分）", note: "第二次长期旅欧中的重要居住地；《群魔》的构思与部分写作在此推进。" },
+  { name: "日内瓦—佛罗伦萨", position: [40, 63], years: "1867—1869", kind: "跨城写作路线", works: "《白痴》", note: "作品并非写于单一城市，而是在日内瓦、韦威、米兰、佛罗伦萨等地辗转完成。" },
 ];
 
-function composeReply(input: string, turn: number) {
-  const normalized = input.trim();
-  const theme = themes.find((item) => item.words.some((word) => normalized.includes(word)));
-  const hash = [...normalized].reduce((sum, char) => sum + char.charCodeAt(0), turn * 17);
-  if (theme) return { text: theme.passages[hash % theme.passages.length], sources: theme.source };
-  const openers = ["我反复读了您的这句话。", "您把问题说得很平静，可平静下面似乎另有一层声音。", "请原谅，我不愿立刻给您一个安慰人的答案。", "您的问题看似在询问世界，其实也在审问自己。"];
-  const mirrors = ["一个人最擅长的，往往是把自己的欲望说成不得已。您在这件事里真正想要什么？", "假如没有任何人看见、称赞或责备您，您仍会作出同样的选择吗？", "您害怕的是事情本身，还是害怕承认自己也参与造成了它？", "不要急着寻找宏大的意义。先告诉我：这件事伤害了哪个具体的人，又需要您承担什么？"];
-  const endings = ["请从这里回答我，我们再谈下去。", "我宁愿听见一件不体面的真事，也不愿听见十句正确的格言。", "别给我结论，给我一个您今天就能做的行动。", "也许答案不高尚，但诚实总比高尚的谎言更接近救赎。"];
-  return { text: `${openers[hash % openers.length]}${mirrors[(hash + turn) % mirrors.length]}${endings[(hash + normalized.length) % endings.length]}`, sources: "思想线索：《作家日记》《地下室手记》及书信中的论辩方式" };
-}
+type WallMessage = { id: number; content: string; createdAt: number };
 
 export default function Home() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [question, setQuestion] = useState("");
-  const [letters, setLetters] = useState<Letter[]>([]);
+  const [messages, setMessages] = useState<WallMessage[]>([]);
   const [sent, setSent] = useState(false);
+  const [loadingWall, setLoadingWall] = useState(true);
+
+  useEffect(() => {
+    fetch("/api/messages").then((response) => response.json()).then((data) => setMessages(data.messages ?? [])).finally(() => setLoadingWall(false));
+  }, []);
 
   async function ask() {
     if (!question.trim()) return;
-    const readerText = question.trim();
-    const reply = composeReply(readerText, letters.length);
-    setLetters((current) => [...current, { role: "reader", text: readerText }, { role: "dostoevsky", ...reply }]);
-    setQuestion("");
-    setSent(true);
-    try { await fetch("/api/messages", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: question }) }); } catch {}
+    const content = question.trim();
+    const response = await fetch("/api/messages", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content }) });
+    if (!response.ok) return;
+    const data = await response.json();
+    setMessages((current) => [data.message, ...current]);
+    setQuestion(""); setSent(true); setDialogOpen(false);
   }
 
   return (
     <main>
       <header className="topbar">
         <a className="brand" href="#top" aria-label="回到首页"><span>Д</span><div>陀思妥耶夫斯基<br/><small>文学纪念馆</small></div></a>
-        <nav aria-label="主导航"><a href="#museum">电子博物馆</a><a href="#news">研究与活动</a><a href="#dialogue">读者对话</a></nav>
+        <nav aria-label="主导航"><a href="#museum">电子博物馆</a><a href="#literary-map">文学地图</a><a href="#news">研究与活动</a><a href="#dialogue">读者书房</a></nav>
         <button className="outline-btn" onClick={() => setDialogOpen(true)}>开始对话 ↗</button>
       </header>
 
@@ -138,6 +131,19 @@ export default function Home() {
         <div className="real-museums" id="museums"><p className="eyebrow">MUSEUMS IN THE WORLD</p><h3>现实中的博物馆</h3><div>{museums.map(([city,name,note,url]) => <a href={url} target="_blank" key={city}><article><span>{city}</span><h4>{name}</h4><p>{note}</p><b>访问官方网站 ↗</b></article></a>)}</div></div>
       </section>
 
+      <section className="geo section" id="literary-map">
+        <div className="section-head light"><div><p className="eyebrow">LITERARY ATLAS / 04</p><h2>文学地图</h2></div><p>一部作品常常不属于一座城市。<br/>沿着写作、流放与记忆的路线阅读。</p></div>
+        <div className="map-layout">
+          <div className="map-canvas" role="img" aria-label="陀思妥耶夫斯基文学地点示意地图，包含欧洲俄国、西伯利亚与欧洲旅居地">
+            <div className="map-land land-west"/><div className="map-land land-east"/><div className="map-route route-one"/><div className="map-route route-two"/>
+            {literaryPlaces.map((place, index) => <div className="map-pin" style={{ left: `${place.position[0]}%`, top: `${place.position[1]}%` }} key={place.name}><i/><span>{String(index + 1).padStart(2, "0")}</span><b>{place.name}</b></div>)}
+            <div className="map-key"><span><i className="solid"/>写作地</span><span><i/>生命／经验地点</span></div>
+          </div>
+          <div className="place-list">{literaryPlaces.map((place, index) => <article key={place.name}><b>{String(index + 1).padStart(2, "0")}</b><div><span>{place.kind} · {place.years}</span><h3>{place.name}</h3><h4>{place.works}</h4><p>{place.note}</p></div></article>)}</div>
+        </div>
+        <div className="map-editorial"><b>地图怎样阅读</b><p>“写作地”指有文献依据的创作阶段；“经验来源”指日后进入作品的生活现场；“跨城写作路线”提醒读者不要把一部作品强行归入单一地点。地图为关系示意，并非精确比例地图。</p><div><a href="https://exhibitions.lib.cam.ac.uk/crimeandpunishment/artifacts/14/" target="_blank">《罪与罚》的彼得堡地理 ↗</a><a href="https://eng.md.spb.ru/dostoevskij/drugie_muzei_pisatelya/staraya_russa/" target="_blank">斯塔拉亚鲁萨与创作 ↗</a><a href="https://novgorodmuseum.ru/muzei/muzej-romana-bratya-karamazovy" target="_blank">《卡拉马佐夫兄弟》博物馆 ↗</a></div></div>
+      </section>
+
       <section className="news section" id="news">
         <div className="section-head"><div><p className="eyebrow">NOW / 04</p><h2>研究与活动</h2></div><p>追踪今日世界如何继续阅读他。<br/>核验更新于 2026.08.07</p></div>
         <div className="news-grid">
@@ -150,17 +156,16 @@ export default function Home() {
         <div className="research-row"><a href="https://dostoevsky.org/society/news/" target="_blank"><b>2026.01</b><h4>《Dostoevsky Studies》新系列第28期</h4><p>国际陀思妥耶夫斯基学会年度期刊，收录论文、书评与学界消息。</p></a><a href="https://doi.org/10.1007/s11212-025-09754-6" target="_blank"><b>2025.10</b><h4>“Dostoevsky in the World Today”专题</h4><p>《Studies in East European Thought》专题重新讨论小说、新闻写作及当代接受。</p></a><a href="https://dostoevsky.org/society/news/" target="_blank"><b>2025</b><h4>三种新的研究方向</h4><p>物质世界与科学、数学思维、1881—1917年现代主义批评史成为新书焦点。</p></a></div>
       </section>
 
-      <section className="dialogue section" id="dialogue">
-        <p className="eyebrow">THE CONVERSATION / 05</p><blockquote>“最重要的是，要爱生命，<br/>甚于爱生命的意义。”</blockquote>
-        <p>选择一个困扰你的问题。这里的回信是编辑性文学模拟，不是作家原话，也不代表学术结论；页面会提示相关作品线索。你的提问可匿名留在读者来信库。</p>
-        <div className="prompt-chips"><button onClick={() => {setQuestion("自由是否必然意味着孤独？");setDialogOpen(true)}}>关于自由</button><button onClick={() => {setQuestion("苦难真的能使人变得高贵吗？");setDialogOpen(true)}}>关于苦难</button><button onClick={() => {setQuestion("在怀疑中，信仰还可能吗？");setDialogOpen(true)}}>关于信仰</button></div>
-        <button className="primary-btn pale" onClick={() => setDialogOpen(true)}>开始与陀思妥耶夫斯基对话 <b>→</b></button>
+      <section className="dialogue study section" id="dialogue">
+        <div className="study-heading"><div><p className="eyebrow">THE STUDY / 05</p><h2>陀思妥耶夫斯基的书房</h2></div><div><p>把未能说出口的问题留在这里。每封信匿名公开，成为读者之间跨越时间的通信。</p><button className="primary-btn pale" onClick={() => setDialogOpen(true)}>写一封匿名来信 <b>→</b></button></div></div>
+        <blockquote>“最重要的是，要爱生命，甚于爱生命的意义。”</blockquote>
+        <div className="letter-wall"><div className="wall-meta"><span>读者留言墙</span><small>{loadingWall ? "正在打开信箱…" : `已收录 ${messages.length} 封来信`}</small></div><div className="wall-grid">{messages.length ? messages.map((message, index) => <article className={`wall-letter tilt-${index % 3}`} key={message.id}><span>来信 № {String(message.id).padStart(4, "0")}</span><p>{message.content}</p><small>{new Date(message.createdAt).toLocaleDateString("zh-CN")} · 匿名读者</small></article>) : !loadingWall && <p className="empty-wall">书房还很安静。写下第一封信吧。</p>}</div></div>
       </section>
 
       <section className="sources section"><p className="eyebrow">EDITORIAL NOTE / SOURCES</p><h2>资料依据与编辑原则</h2><p>生平日期同时注意俄历与公历差异；作品年份以首次连载或出版为主；人物经历与小说主题分开陈述。当前主要依据圣彼得堡文学纪念博物馆、俄罗斯各地官方博物馆、国际陀思妥耶夫斯基学会及其期刊资料。中文书名采用通行译名，存在异译时保留俄文题名供核对。</p><div><a href="https://www.md.spb.ru/" target="_blank">圣彼得堡文学纪念博物馆 ↗</a><a href="https://dostoevsky.org/society/" target="_blank">国际陀思妥耶夫斯基学会 ↗</a><a href="https://dostoevsky-studies.dlls.univr.it/" target="_blank">Dostoevsky Studies ↗</a><a href="https://novgorodmuseum.ru/muzei/dom-muzej-f.m.-dostoevskogo" target="_blank">诺夫哥罗德博物馆保护区 ↗</a></div><small>最后核验：2026年8月7日 · 本站为非官方文化项目；欢迎读者提交勘误。</small></section>
       <footer><div className="brand inverse"><span>Д</span><div>陀思妥耶夫斯基<br/><small>文学纪念馆</small></div></div><p>一项面向中文读者的开放文学计划<br/>史实、解读与文学模拟分层呈现</p><p>© 2026 · 非官方文化项目</p></footer>
 
-      {dialogOpen && <div className="modal" role="dialog" aria-modal="true" aria-label="与陀思妥耶夫斯基对话"><div className="modal-card"><button className="close" onClick={() => setDialogOpen(false)} aria-label="关闭">×</button><p className="eyebrow">PRIVATE CORRESPONDENCE</p><h2>费奥多尔的书房</h2><p className="modal-intro">多轮文学模拟 · 回应会随问题与上下文变化 · 生成文字不是作家原话，真实引文才使用引号。</p>{letters.length > 0 && <div className="correspondence">{letters.map((letter, index) => letter.role === "reader" ? <div className="reader-letter" key={index}><span>读者来信 · № {String(Math.floor(index / 2) + 1).padStart(3, "0")}</span><p>{letter.text}</p></div> : <div className="answer" key={index}><span>费奥多尔的回信 · 文学模拟</span><p>{letter.text}</p><small>{letter.sources}</small></div>)}</div>}<textarea value={question} onChange={(e) => setQuestion(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) ask(); }} placeholder={letters.length ? "继续回答他，或提出新的问题……" : "此刻，你最想问他什么？"} maxLength={300}/><div className="send-row"><small>{question.length} / 300 · {sent ? "来信已匿名留存" : "⌘/Ctrl + Enter 寄出"}</small><button className="primary-btn" onClick={ask}>寄出并等待回信 →</button></div></div></div>}
+      {dialogOpen && <div className="modal" role="dialog" aria-modal="true" aria-label="写一封匿名来信"><div className="modal-card letter-form"><button className="close" onClick={() => setDialogOpen(false)} aria-label="关闭">×</button><p className="eyebrow">THE READER'S LETTER</p><h2>留一封信在书房</h2><p className="modal-intro">无需署名。来信寄出后会公开出现在读者留言墙，请不要填写电话、地址或其他私人信息。</p><textarea value={question} onChange={(e) => setQuestion(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) ask(); }} placeholder="写下你想对他、对书中人物，或对其他读者说的话……" maxLength={300}/><div className="send-row"><small>{question.length} / 300 · {sent ? "上一封来信已收录" : "⌘/Ctrl + Enter 寄出"}</small><button className="primary-btn" onClick={ask}>匿名寄出 →</button></div></div></div>}
     </main>
   );
 }

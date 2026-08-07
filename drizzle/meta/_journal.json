@@ -8,6 +8,13 @@
       "when": 1786111753880,
       "tag": "0000_shocking_tigra",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1786116866000,
+      "tag": "0001_productive_wild_pack",
+      "breakpoints": true
     }
   ]
 }
