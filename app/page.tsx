@@ -10,10 +10,10 @@ const works = [
 ];
 
 const workGuides = [
-  { title: "罪与罚", year: "1866", question: "一个人能否凭借观念越过道德边界？", intro: "贫困大学生拉斯柯尔尼科夫以一套“非凡人物”理论为自己辩护，杀死放债老妇，却发现罪行无法被纯粹理性封闭。小说真正追踪的不是侦破，而是一个意识如何在骄傲、恐惧、怜悯与自我惩罚之间瓦解。", focus: "阅读线索：彼得堡空间／“非凡人物”理论／索尼娅与复活意象" },
-  { title: "白痴", year: "1868—1869", question: "绝对善良的人，为什么也会带来灾难？", intro: "梅什金公爵从瑞士疗养归来，进入一个由金钱、欲望、羞耻与表演构成的社交世界。他并非简单的圣人：他的同情能够照见他人，也可能无法承担他人的自由。娜斯塔霞与罗戈任让“拯救”变成一场无法收束的悲剧。", focus: "阅读线索：梅什金的疾病／娜斯塔霞的自我惩罚／善与占有" },
-  { title: "群魔", year: "1871—1872", question: "当观念把人变成工具，责任由谁承担？", intro: "一座外省城被秘密组织、流言与政治激情逐渐侵蚀。斯塔夫罗金的精神空洞、彼得·韦尔霍文斯基的操纵术和基里洛夫的极端自由观彼此牵引，使小说既像政治讽刺，也像一份关于观念附体的病例。", focus: "阅读线索：涅恰耶夫案／秘密结社／信仰、虚无与暴力" },
-  { title: "卡拉马佐夫兄弟", year: "1879—1880", question: "没有亲手犯罪的人，是否仍要承担共同责任？", intro: "父亲遇害使一个家庭内部的欲望、怨恨与信仰同时接受审判。德米特里的激情、伊万的理性反抗、阿辽沙的实践之爱与斯梅尔佳科夫的行动并置，使“谁是凶手”不断扩展为“我们如何共同造成了罪”。", focus: "阅读线索：宗教大法官／伊万与魔鬼／佐西马长老／审判叙事" },
+  { title: "罪与罚", year: "1866", question: "一个人能否凭借观念越过道德边界？", intro: "贫困大学生拉斯柯尔尼科夫以一套“非凡人物”理论为自己辩护，杀死放债老妇，却发现罪行无法被纯粹理性封闭。小说真正追踪的不是侦破，而是一个意识如何在骄傲、恐惧、怜悯与自我惩罚之间瓦解。", structure: "结构观察：犯罪很早发生，后续篇幅转向意识的审讯。波尔菲里的谈话、城市的闷热与反复出现的梦共同替代了传统侦探小说的证据链。", debate: "值得争论：拉斯柯尔尼科夫最终放弃的是犯罪本身、失败的理论，还是把自己置于众人之上的孤立姿态？", focus: "阅读线索：彼得堡空间／“非凡人物”理论／索尼娅与复活意象" },
+  { title: "白痴", year: "1868—1869", question: "绝对善良的人，为什么也会带来灾难？", intro: "梅什金公爵从瑞士疗养归来，进入一个由金钱、欲望、羞耻与表演构成的社交世界。他并非简单的圣人：他的同情能够照见他人，也可能无法承担他人的自由。娜斯塔霞与罗戈任让“拯救”变成一场无法收束的悲剧。", structure: "结构观察：聚会、公开羞辱、突然闯入和癫痫发作不断打断稳定叙事。小说故意让人物在众目睽睽下暴露自己，使社交空间变成精神审判场。", debate: "值得争论：梅什金的同情究竟是一种爱，还是一种无法回应具体欲望的普遍怜悯？娜斯塔霞拒绝被拯救，是否也在捍卫最后的主体性？", focus: "阅读线索：梅什金的疾病／娜斯塔霞的自我惩罚／善与占有" },
+  { title: "群魔", year: "1871—1872", question: "当观念把人变成工具，责任由谁承担？", intro: "一座外省城被秘密组织、流言与政治激情逐渐侵蚀。斯塔夫罗金的精神空洞、彼得·韦尔霍文斯基的操纵术和基里洛夫的极端自由观彼此牵引，使小说既像政治讽刺，也像一份关于观念附体的病例。", structure: "结构观察：前半部以流言和喜剧性误会积蓄压力，后半部迅速滑向纵火、谋杀与自毁。叙述者既在现场又并不全知，使政治真相始终被传闻污染。", debate: "值得争论：小说是在反对某一种政治思想，还是更广泛地追问任何抽象观念如何借助虚荣、怨恨和组织纪律占据个人？", focus: "阅读线索：涅恰耶夫案／秘密结社／信仰、虚无与暴力" },
+  { title: "卡拉马佐夫兄弟", year: "1879—1880", question: "没有亲手犯罪的人，是否仍要承担共同责任？", intro: "父亲遇害使一个家庭内部的欲望、怨恨与信仰同时接受审判。德米特里的激情、伊万的理性反抗、阿辽沙的实践之爱与斯梅尔佳科夫的行动并置，使“谁是凶手”不断扩展为“我们如何共同造成了罪”。", structure: "结构观察：家庭编年、宗教辩论、侦查与法庭小说被并置。伊万的哲学反抗没有停留在论文中，而是经由斯梅尔佳科夫被迫面对思想的行动后果。", debate: "值得争论：小说是否真正回答了伊万关于无辜受难的质问？佐西马所说的“人人对人人负责”，是伦理出路，还是一种无法由制度执行的精神要求？", focus: "阅读线索：宗教大法官／伊万与魔鬼／佐西马长老／审判叙事" },
 ];
 
 const chineseEditions = [
@@ -70,10 +70,10 @@ const catalogue = [
 ];
 
 const museums = [
-  ["圣彼得堡", "文学纪念博物馆", "他在1846年短居、并于1878年至去世前居住的同一幢楼；复原最后一处寓所，设文学展与专题活动。", "https://www.md.spb.ru/"],
-  ["莫斯科", "陀思妥耶夫斯基故居博物馆", "位于原马林斯基济贫医院北翼，保存作家童年空间；现属俄罗斯国家文学博物馆体系。", "https://goslitmuz.ru/museums/dom-muzey-f-m-dostoevskogo/"],
-  ["斯塔拉亚鲁萨", "陀思妥耶夫斯基故居", "作家一家自1870年代起的夏居与长期家庭住所；《群魔》《少年》《卡拉马佐夫兄弟》与此地关系密切。", "https://novgorodmuseum.ru/muzei/dom-muzej-f.m.-dostoevskogo"],
-  ["塞米伊（哈萨克斯坦）", "文学纪念博物馆", "作家结束鄂木斯克苦役后曾在塞米巴拉金斯克服役、生活；馆址与其当地居所相关。", "https://dostoevsky.kz/"],
+  ["圣彼得堡", "文学纪念博物馆", "他在1846年短居、并于1878年至去世前居住的同一幢楼；复原最后一处寓所，设文学展与专题活动。", "https://www.md.spb.ru/", "https://www.md.spb.ru/uplds/33/33_IMG_20220819_171314.jpg"],
+  ["莫斯科", "陀思妥耶夫斯基故居博物馆", "位于原马林斯基济贫医院北翼，保存作家童年空间；现属俄罗斯国家文学博物馆体系。", "https://goslitmuz.ru/museums/dom-muzey-f-m-dostoevskogo/", "https://cdn.culture.ru/images/aaa05efd-6d10-5c75-83c9-5c6b18a1b62f"],
+  ["斯塔拉亚鲁萨", "陀思妥耶夫斯基故居", "作家一家自1870年代起的夏居与长期家庭住所；《群魔》《少年》《卡拉马佐夫兄弟》与此地关系密切。", "https://novgorodmuseum.ru/muzei/dom-muzej-f.m.-dostoevskogo", "https://fra1.digitaloceanspaces.com/blog.ruskontur/wp-content/uploads/2023/03/16234515/1599821006_5f5b54ce97946.jpg"],
+  ["塞米伊（哈萨克斯坦）", "文学纪念博物馆", "作家结束鄂木斯克苦役后曾在塞米巴拉金斯克服役、生活；馆址与其当地居所相关。", "https://dostoevsky.kz/", "https://vestisemey.kz/wp-content/uploads/2021/08/xxl.jpg"],
 ];
 
 const literaryPlaces = [
@@ -137,7 +137,7 @@ export default function Home() {
       <section className="works section" id="works">
         <div className="section-head light"><div><p className="eyebrow">MASTERPIECES / 02</p><h2>作品展厅</h2></div><p>不是一张“必读清单”，而是进入不同精神困境的四扇门。</p></div>
         <div className="book-row">{works.map((w, i) => <article className="book-item" key={w.title}><div className={`book ${w.color}`}><span>{w.year}</span><b>{w.title}</b><small>{w.ru}</small><em>Ф. М. ДОСТОЕВСКИЙ</em></div><p>0{i+1} / {w.year}</p><h3>{w.title}</h3><small>{w.note}</small></article>)}</div>
-        <div className="work-guides"><div className="archive-title"><p className="eyebrow">CURATOR'S READING NOTES</p><h3>四部代表作：详细导读</h3><p>简介避免提前揭示关键结局，并给出适合继续研究的文本线索。</p></div>{workGuides.map((guide, index) => <article key={guide.title}><b>0{index + 1}</b><div><span>{guide.year}</span><h3>{guide.title}</h3><h4>{guide.question}</h4><p>{guide.intro}</p><small>{guide.focus}</small></div></article>)}</div>
+        <div className="work-guides"><div className="archive-title"><p className="eyebrow">CURATOR'S READING NOTES</p><h3>四部代表作：详细导读</h3><p>从情节进入形式：关注小说如何安排声音、空间、思想与行动，而不只概括“讲了什么”。</p></div>{workGuides.map((guide, index) => <article key={guide.title}><b>0{index + 1}</b><div><span>{guide.year}</span><h3>{guide.title}</h3><h4>{guide.question}</h4><p>{guide.intro}</p><p className="analysis-note">{guide.structure}</p><p className="debate-note">{guide.debate}</p><small>{guide.focus}</small></div></article>)}</div>
         <div className="first-edition-archive"><div className="archive-title"><p className="eyebrow">RUSSIAN FIRST & LIFETIME EDITIONS</p><h3>俄文初版本与生前版本</h3><p>作品的“第一次出现”可能是期刊连载，也可能是随后出版的单行本。这里优先展示最早单行本；暂缺可靠初版书影时，以作家生前的重要版本代替并明确标注。</p></div><div className="first-edition-grid">{russianFirstEditions.map((edition) => <a href={edition.source} target="_blank" className="first-edition-card" key={edition.work}><div className="old-page"><img src={edition.image} alt={`${edition.work}俄文${edition.status}书影`}/><span>{edition.year}</span></div><div><p>{edition.status}</p><h3>{edition.work}</h3><h4>{edition.ru}</h4><b>{edition.imprint}</b><small>{edition.note}</small><em>查看原始馆藏／书目来源 ↗</em></div></a>)}</div><p className="cover-credit">历史书影用于版本研究；《群魔》《白痴》图像为公共领域扫描，《罪与罚》《卡拉马佐夫兄弟》书影链接至原藏品页面。</p></div>
         <div className="edition-archive"><div className="archive-title"><p className="eyebrow">CHINESE EDITIONS ARCHIVE</p><h3>中文版本展柜</h3><p>先以两部作品、四种版本建立样本；版本字段依据出版社、新华书店及高校书目核对。不同译本的语言节奏、注释体系与装帧均可能影响阅读。</p></div><div className="edition-grid">{chineseEditions.map((edition) => <a href={edition.source} target="_blank" className="edition-card" key={`${edition.work}-${edition.translator}`}><div className="cover-frame"><img src={edition.image} alt={`${edition.work}，${edition.translator}，${edition.publisher}中文版本封面`}/></div><div className="edition-info"><span>{edition.year} · CHINESE EDITION</span><h3>{edition.work}</h3><h4>{edition.edition}</h4><dl><div><dt>译者</dt><dd>{edition.translator}</dd></div><div><dt>出版</dt><dd>{edition.publisher}</dd></div><div><dt>ISBN</dt><dd>{edition.isbn}</dd></div><div><dt>形态</dt><dd>{edition.format}</dd></div></dl><b>查看书目来源 ↗</b></div></a>)}</div><p className="cover-credit">封面图仅用于版本识别与研究展示，版权归相应出版社及设计者所有；馆内不提供全文下载或购买服务。</p></div>
         <div className="catalogue">
@@ -151,7 +151,7 @@ export default function Home() {
         <div className="section-head"><div><p className="eyebrow">LIFE & PLACES / 03</p><h2>一生，五个节点</h2></div><p>他的小说不是传记，却处处留下命运的压痕。</p></div>
         <div className="timeline">{timeline.map(([year, place, event]) => <div className="time-row" key={year}><b>{year}</b><span>{place}</span><p>{event}</p><i>↗</i></div>)}</div>
         <section className="private-life"><p className="eyebrow">PRIVATE FILES</p><h3>私人生活：作品背后的四条线索</h3><div><article><b>家庭与手足</b><p>父亲米哈伊尔、母亲玛丽亚与兄长米哈伊尔构成他的早期精神世界。兄长既是亲人，也是共同办刊的伙伴；1864年的接连丧亲使他承担沉重债务。</p></article><article><b>两次婚姻</b><p>1857年与玛丽亚·伊萨耶娃结婚，关系长期受疾病与贫困困扰。1867年与安娜·斯尼特金娜结婚；安娜兼任速记员、出版经营者与档案守护者。</p></article><article><b>癫痫与写作</b><p>癫痫反复影响其生活，也进入梅什金公爵、斯梅尔佳科夫等人物塑造。将作品简单等同于病历并不可靠，但身体经验确实参与了小说形式。</p></article><article><b>赌博与债务</b><p>1860年代旅欧期间深陷轮盘赌与债务。《赌徒》并非纯粹自传，却直接吸收了赌桌经验；安娜后来帮助家庭重建财务与版权秩序。</p></article></div></section>
-        <div className="real-museums" id="museums"><p className="eyebrow">MUSEUMS IN THE WORLD</p><h3>现实中的博物馆</h3><div>{museums.map(([city,name,note,url]) => <a href={url} target="_blank" key={city}><article><span>{city}</span><h4>{name}</h4><p>{note}</p><b>访问官方网站 ↗</b></article></a>)}</div></div>
+        <div className="real-museums" id="museums"><p className="eyebrow">MUSEUMS IN THE WORLD</p><h3>现实中的博物馆</h3><p className="museum-lead">从电子纪念馆继续走向真实房间。点击任一馆舍即可进入其官方网站，核对开放时间、展览与参观信息。</p><div>{museums.map(([city,name,note,url,image]) => <a href={url} target="_blank" key={city}><article><img src={image} alt={`${city}${name}建筑或入口`}/><div><span>{city}</span><h4>{name}</h4><p>{note}</p><b>访问官方网站 ↗</b></div></article></a>)}</div></div>
       </section>
 
       <section className="geo section" id="literary-map">
