@@ -1,0 +1,15 @@
+"use client";
+import { useEffect, useState } from "react";
+
+type Update = { id:number; category:string; title:string; summary:string; eventDate:string; url:string; published:number };
+type Message = { id:number; content:string; createdAt:number };
+
+export default function AdminClient({ curator, signOutPath }: { curator:string; signOutPath:string }) {
+  const [updates,setUpdates]=useState<Update[]>([]); const [messages,setMessages]=useState<Message[]>([]); const [notice,setNotice]=useState("");
+  const [form,setForm]=useState({category:"活动",title:"",summary:"",eventDate:"",url:"",published:true});
+  async function load(){ const r=await fetch("/api/admin"); const d=await r.json(); setUpdates(d.updates??[]); setMessages(d.messages??[]); }
+  useEffect(()=>{load()},[]);
+  async function publish(e:React.FormEvent){e.preventDefault(); const r=await fetch("/api/admin",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(form)}); const d=await r.json(); if(!r.ok){setNotice(d.error??"发布失败");return} setForm({...form,title:"",summary:"",eventDate:"",url:""});setNotice("动态已经发布到纪念馆");load()}
+  async function remove(type:"message"|"update",id:number){if(!confirm("确定删除这条内容吗？此操作无法撤销。"))return;await fetch(`/api/admin?type=${type}&id=${id}`,{method:"DELETE"});load()}
+  return <main className="admin-shell"><header><div><p>CURATOR DESK</p><h1>馆长后台</h1></div><div><span>{curator}</span><a href="/">查看纪念馆 ↗</a><a href={signOutPath}>退出登录</a></div></header><section className="admin-grid"><form onSubmit={publish} className="admin-compose"><p>NEW PUBLICATION</p><h2>发布研究与活动动态</h2><label>类型<select value={form.category} onChange={e=>setForm({...form,category:e.target.value})}><option>活动</option><option>研究</option><option>公告</option><option>展览</option></select></label><label>标题<input required value={form.title} onChange={e=>setForm({...form,title:e.target.value})}/></label><label>日期或时间说明<input required placeholder="例如 2027.11.09—11" value={form.eventDate} onChange={e=>setForm({...form,eventDate:e.target.value})}/></label><label>内容摘要<textarea required value={form.summary} onChange={e=>setForm({...form,summary:e.target.value})}/></label><label>来源链接<input required type="url" placeholder="https://" value={form.url} onChange={e=>setForm({...form,url:e.target.value})}/></label><label className="check"><input type="checkbox" checked={form.published} onChange={e=>setForm({...form,published:e.target.checked})}/>立即公开</label><button>保存并发布 →</button>{notice&&<small>{notice}</small>}</form><div className="admin-list"><p>PUBLISHED UPDATES</p><h2>动态内容</h2>{updates.length?updates.map(x=><article key={x.id}><span>{x.category} · {x.eventDate}</span><h3>{x.title}</h3><p>{x.summary}</p><button onClick={()=>remove("update",x.id)}>删除</button></article>):<i>尚未通过后台发布动态。</i>}</div></section><section className="admin-messages"><div><p>READER LETTERS</p><h2>读者留言管理</h2><span>可删除不适当、包含隐私或重复的公开留言。</span></div><div>{messages.map(m=><article key={m.id}><span>№ {m.id} · {new Date(m.createdAt).toLocaleDateString("zh-CN")}</span><p>{m.content}</p><button onClick={()=>remove("message",m.id)}>从留言墙删除</button></article>)}</div></section></main>
+}

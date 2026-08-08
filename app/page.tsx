@@ -87,6 +87,7 @@ const literaryPlaces = [
 ];
 
 type WallMessage = { id: number; content: string; createdAt: number };
+type CuratorUpdate = { id: number; category: string; title: string; summary: string; eventDate: string; url: string };
 
 export default function Home() {
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -94,9 +95,11 @@ export default function Home() {
   const [messages, setMessages] = useState<WallMessage[]>([]);
   const [sent, setSent] = useState(false);
   const [loadingWall, setLoadingWall] = useState(true);
+  const [curatorUpdates, setCuratorUpdates] = useState<CuratorUpdate[]>([]);
 
   useEffect(() => {
     fetch("/api/messages").then((response) => response.json()).then((data) => setMessages(data.messages ?? [])).finally(() => setLoadingWall(false));
+    fetch("/api/updates").then((response) => response.json()).then((data) => setCuratorUpdates(data.updates ?? []));
   }, []);
 
   async function ask() {
@@ -176,6 +179,7 @@ export default function Home() {
             <a href="https://www.md.spb.ru/" target="_blank"><article><p>展览 · 2026.07—08</p><h3>“我愿把每一分钟变成一个世纪……”：《白痴》图像展</h3><small>圣彼得堡文学纪念博物馆展出谢尔盖·菲连科围绕《白痴》创作的版画。</small><b>查看博物馆公告 →</b></article></a>
           </div>
         </div>
+        {curatorUpdates.length > 0 && <div className="curator-feed"><div><p className="eyebrow">FROM THE CURATOR</p><h3>馆长最新发布</h3></div><div>{curatorUpdates.map((item) => <a href={item.url} target="_blank" key={item.id}><span>{item.category} · {item.eventDate}</span><h4>{item.title}</h4><p>{item.summary}</p><b>查看来源 ↗</b></a>)}</div></div>}
         <div className="research-row"><a href="https://dostoevsky.org/society/news/" target="_blank"><b>2026.01</b><h4>《Dostoevsky Studies》新系列第28期</h4><p>国际陀思妥耶夫斯基学会年度期刊，收录论文、书评与学界消息。</p></a><a href="https://doi.org/10.1007/s11212-025-09754-6" target="_blank"><b>2025.10</b><h4>“Dostoevsky in the World Today”专题</h4><p>《Studies in East European Thought》专题重新讨论小说、新闻写作及当代接受。</p></a><a href="https://dostoevsky.org/society/news/" target="_blank"><b>2025</b><h4>三种新的研究方向</h4><p>物质世界与科学、数学思维、1881—1917年现代主义批评史成为新书焦点。</p></a></div>
       </section>
 

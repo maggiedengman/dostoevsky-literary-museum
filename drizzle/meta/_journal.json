@@ -15,6 +15,13 @@
       "when": 1786116866000,
       "tag": "0001_productive_wild_pack",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1786200309880,
+      "tag": "0002_nebulous_wind_dancer",
+      "breakpoints": true
     }
   ]
 }
