@@ -77,13 +77,13 @@ const museums = [
 ];
 
 const literaryPlaces = [
-  { name: "圣彼得堡", position: [69, 22], years: "1837—1849 / 1859—1881", kind: "核心写作地", works: "《穷人》《双重人格》《地下室手记》《罪与罚》", note: "早期成名、流放后重返文坛与最后岁月都在这里。城市的街道、运河与出租屋也进入了小说。" },
-  { name: "斯塔拉亚鲁萨", position: [64, 30], years: "1872—1880", kind: "晚年创作中心", works: "《卡拉马佐夫兄弟》", note: "一家人的长期居所；当地空间与人物经验进入小说中虚构的斯科托普里戈尼耶夫斯克。" },
-  { name: "莫斯科", position: [72, 36], years: "1821—1837", kind: "生命起点", works: "童年阅读与家庭记忆", note: "出生与成长之地，不把它误标为成熟期主要写作地；童年医院住宅及周边贫困经验影响深远。" },
-  { name: "鄂木斯克", position: [88, 41], years: "1850—1854", kind: "经验来源", works: "《死屋手记》", note: "四年苦役发生于此；这段经历日后被转化为作品，并非在狱中完成《死屋手记》。" },
-  { name: "塞米伊", position: [92, 53], years: "1854—1859", kind: "西伯利亚写作地", works: "《舅舅的梦》《斯捷潘奇科沃村及其居民》", note: "当时称塞米巴拉金斯克。服役、婚姻与重新获准发表，构成他重返文学生活的阶段。" },
-  { name: "德累斯顿", position: [50, 44], years: "1869—1871", kind: "欧洲写作地", works: "《群魔》（部分）", note: "第二次长期旅欧中的重要居住地；《群魔》的构思与部分写作在此推进。" },
-  { name: "日内瓦—佛罗伦萨", position: [40, 63], years: "1867—1869", kind: "跨城写作路线", works: "《白痴》", note: "作品并非写于单一城市，而是在日内瓦、韦威、米兰、佛罗伦萨等地辗转完成。" },
+  { name: "圣彼得堡", position: [29, 27], years: "1837—1849 / 1859—1881", kind: "核心写作地", works: "《穷人》《双重人格》《地下室手记》《罪与罚》", note: "早期成名、流放后重返文坛与最后岁月都在这里。城市的街道、运河与出租屋也进入了小说。" },
+  { name: "斯塔拉亚鲁萨", position: [42, 30], years: "1872—1880", kind: "晚年创作中心", works: "《卡拉马佐夫兄弟》", note: "一家人的长期居所；当地空间与人物经验进入小说中虚构的斯科托普里戈尼耶夫斯克。" },
+  { name: "莫斯科", position: [54, 51], years: "1821—1837", kind: "生命起点", works: "童年阅读与家庭记忆", note: "出生与成长之地，不把它误标为成熟期主要写作地；童年医院住宅及周边贫困经验影响深远。" },
+  { name: "鄂木斯克", position: [68, 63], years: "1850—1854", kind: "经验来源", works: "《死屋手记》", note: "四年苦役发生于此；这段经历日后被转化为作品，并非在狱中完成《死屋手记》。" },
+  { name: "塞米伊", position: [85, 64], years: "1854—1859", kind: "西伯利亚写作地", works: "《舅舅的梦》《斯捷潘奇科沃村及其居民》", note: "当时称塞米巴拉金斯克。服役、婚姻与重新获准发表，构成他重返文学生活的阶段。" },
+  { name: "德累斯顿", position: [16, 48], years: "1869—1871", kind: "欧洲写作地", works: "《群魔》（部分）", note: "第二次长期旅欧中的重要居住地；《群魔》的构思与部分写作在此推进。" },
+  { name: "日内瓦—佛罗伦萨", position: [19, 77], years: "1867—1869", kind: "跨城写作路线", works: "《白痴》", note: "作品并非写于单一城市，而是在日内瓦、韦威、米兰、佛罗伦萨等地辗转完成。" },
 ];
 
 type WallMessage = { id: number; content: string; createdAt: number };
@@ -160,8 +160,9 @@ export default function Home() {
       <section className="geo section" id="literary-map">
         <div className="section-head light"><div><p className="eyebrow">LITERARY ATLAS / 04</p><h2>文学地图</h2></div><p>一部作品常常不属于一座城市。<br/>沿着写作、流放与记忆的路线阅读。</p></div>
         <div className="map-layout">
-          <div className="map-canvas" role="img" aria-label="陀思妥耶夫斯基文学地点示意地图，包含欧洲俄国、西伯利亚与欧洲旅居地">
-            <div className="map-land land-west"/><div className="map-land land-east"/><div className="map-route route-one"/><div className="map-route route-two"/>
+          <div className="map-canvas" role="img" aria-label="十九世纪水彩版画风格的陀思妥耶夫斯基文学旅行地图，横跨欧洲、俄罗斯与西伯利亚">
+            <img className="painted-map" src="/dostoevsky-literary-map.png" alt="" aria-hidden="true" />
+            <div className="map-vignette" aria-hidden="true" />
             {literaryPlaces.map((place, index) => <div className="map-pin" style={{ left: `${place.position[0]}%`, top: `${place.position[1]}%` }} key={place.name}><i/><span>{String(index + 1).padStart(2, "0")}</span><b>{place.name}</b></div>)}
             <div className="map-key"><span><i className="solid"/>写作地</span><span><i/>生命／经验地点</span></div>
           </div>
